@@ -22,9 +22,16 @@ local function recipients(channel)
     return list
 end
 
+-- Alert title: `title` from the config / SendAlert overrides it, otherwise locales (alerts.<type>)
+local function titleOf(kind, settings)
+    return settings.title or locale(('alerts.%s'):format(kind))
+end
+
 local function dispatch(alert, settings, preview)
     settings = settings or Config.Alerts[alert.type]
     if not settings then return end
+
+    local title = titleOf(alert.type, settings)
 
     nextAlertId += 1
 
@@ -39,7 +46,7 @@ local function dispatch(alert, settings, preview)
     local callIds = Modules.Server.Mdt.CreateCalls(channels, {
         alertType = alert.type,
         code = settings.code,
-        title = settings.title,
+        title = title,
         description = description,
         location = alert.street,
         coords = alert.coords,
@@ -54,7 +61,7 @@ local function dispatch(alert, settings, preview)
             callId = callIds[channel],
             channel = channel,
             code = settings.code,
-            title = settings.title,
+            title = title,
             street = alert.street,
             lines = alert.lines or {},
             important = settings.important == true,
@@ -71,7 +78,7 @@ local function dispatch(alert, settings, preview)
         if preview and not sent then TriggerClientEvent('hype-dispatch:client:alert', preview, payload) end
     end
 
-    Debug('%s %s at %s', settings.code, settings.title, tostring(alert.street))
+    Debug('%s %s at %s', settings.code, title, tostring(alert.street))
     return nextAlertId
 end
 
@@ -142,7 +149,7 @@ RegisterNetEvent('hype-dispatch:server:help', function(data)
         type = 'persondown',
         coords = GetEntityCoords(GetPlayerPed(src)),
         street = trim(type(data) == 'table' and data.street, 80),
-        lines = { { icon = 'user', text = ('%s needs medical help'):format(name or 'Someone') } },
+        lines = { { icon = 'user', text = locale('lines.needs-medical-help', name or locale('lines.someone')) } },
         caller = name,
     })
 end)
@@ -154,11 +161,11 @@ local function emergencyCall(src, args, channel)
     local message = trim(table.concat(args, ' '), 200)
     if not message then
         local command = channel == 'ems' and Config.Commands.ems or Config.Commands.police
-        return Modules.Server.Notify.Send(src, ('Usage: /%s [what happened]'):format(command), 'error')
+        return Modules.Server.Notify.Send(src, locale('notify.call-usage', command), 'error')
     end
 
     if onCooldown(src, 'call', Config.Commands.cooldown) then
-        return Modules.Server.Notify.Send(src, 'Wait a moment before calling again', 'error')
+        return Modules.Server.Notify.Send(src, locale('notify.call-cooldown'), 'error')
     end
 
     TriggerClientEvent('hype-dispatch:client:street', src, channel, message)
@@ -179,14 +186,14 @@ RegisterNetEvent('hype-dispatch:server:call', function(channel, message, street)
         coords = GetEntityCoords(GetPlayerPed(src)),
         street = trim(street, 80),
         description = message,
-        caller = phone and ('%s · %s'):format(name or 'Unknown', phone) or name,
+        caller = phone and ('%s · %s'):format(name or locale('common.unknown'), phone) or name,
         lines = {
-            { icon = 'phone', text = ('%s%s'):format(name or 'Unknown caller', phone and (' · ' .. phone) or '') },
+            { icon = 'phone', text = ('%s%s'):format(name or locale('lines.unknown-caller'), phone and (' · ' .. phone) or '') },
             { icon = 'message', text = message },
         },
     })
 
-    Modules.Server.Notify.Send(src, channel == 'ems' and 'EMS has been notified' or 'Police have been notified', 'success')
+    Modules.Server.Notify.Send(src, channel == 'ems' and locale('notify.ems-notified') or locale('notify.police-notified'), 'success')
 end)
 
 if Config.Commands.police then
@@ -234,7 +241,7 @@ RegisterNetEvent('hype-dispatch:server:explosion', function(coords, street)
         type = 'explosion',
         coords = vector3(tonumber(coords.x) or 0, tonumber(coords.y) or 0, tonumber(coords.z) or 0),
         street = trim(street, 80),
-        lines = { { icon = 'fire', text = 'Loud explosion reported' } },
+        lines = { { icon = 'fire', text = locale('lines.explosion') } },
     })
 end)
 
@@ -250,31 +257,36 @@ AddEventHandler('playerDropped', function()
 end)
 
 local TEST_ORDER = { 'shooting', 'driveby', 'melee', 'theft', 'carjack', 'explosion', 'persondown', 'officerdown', 'call911', 'call911ems' }
-local TEST_LINES = {
-    shooting = { { icon = 'user', text = 'Male suspect' }, { icon = 'gun', text = 'Handgun' } },
-    driveby = { { icon = 'car', text = 'TEST123 Karin Sultan', plate = true }, { icon = 'palette', text = 'Black / Red' }, { icon = 'gun', text = 'Submachine gun' } },
-    melee = { { icon = 'user', text = 'Female suspect' } },
-    theft = { { icon = 'car', text = '46EEK572 Pegassi Zentorno', plate = true }, { icon = 'palette', text = 'White' }, { icon = 'user', text = 'Male suspect' } },
-    carjack = { { icon = 'car', text = '81JKL204 Vapid Stanier', plate = true }, { icon = 'palette', text = 'Blue' }, { icon = 'user', text = 'Male suspect' } },
-    explosion = { { icon = 'fire', text = 'Loud explosion reported' } },
-    persondown = { { icon = 'user', text = 'Male, unconscious' } },
-    officerdown = {},
-    call911 = { { icon = 'phone', text = 'John Doe · 555-0142' }, { icon = 'message', text = 'Someone is breaking into my house!' } },
-    call911ems = { { icon = 'phone', text = 'Jane Roe · 555-0199' }, { icon = 'message', text = 'My friend collapsed and is not breathing' } },
-}
+
+-- Sample lines for /dispatchtest, built per run so they follow the locale. Names, phones, plates and car models are sample data.
+local function testLines()
+    return {
+        shooting = { { icon = 'user', text = locale('lines.male-suspect') }, { icon = 'gun', text = locale('weapons.handgun') } },
+        driveby = { { icon = 'car', text = 'TEST123 Karin Sultan', plate = true }, { icon = 'palette', text = ('%s / %s'):format(locale('colors.black'), locale('colors.red')) }, { icon = 'gun', text = locale('weapons.submachine-gun') } },
+        melee = { { icon = 'user', text = locale('lines.female-suspect') } },
+        theft = { { icon = 'car', text = '46EEK572 Pegassi Zentorno', plate = true }, { icon = 'palette', text = locale('colors.white') }, { icon = 'user', text = locale('lines.male-suspect') } },
+        carjack = { { icon = 'car', text = '81JKL204 Vapid Stanier', plate = true }, { icon = 'palette', text = locale('colors.blue') }, { icon = 'user', text = locale('lines.male-suspect') } },
+        explosion = { { icon = 'fire', text = locale('lines.explosion') } },
+        persondown = { { icon = 'user', text = locale('test.person-down') } },
+        officerdown = {},
+        call911 = { { icon = 'phone', text = 'John Doe · 555-0142' }, { icon = 'message', text = locale('test.call911-message') } },
+        call911ems = { { icon = 'phone', text = 'Jane Roe · 555-0199' }, { icon = 'message', text = locale('test.call911ems-message') } },
+    }
+end
 
 RegisterCommand('dispatchtest', function(src, args)
     if src <= 0 then return print('[hype-dispatch] /dispatchtest only works in game') end
 
     local only = args[1]
     if only and not Config.Alerts[only] then
-        return Modules.Server.Notify.Send(src, ('Unknown alert. Use one of: %s'):format(table.concat(TEST_ORDER, ', ')), 'error')
+        return Modules.Server.Notify.Send(src, locale('notify.test-unknown-alert', table.concat(TEST_ORDER, ', ')), 'error')
     end
 
     CreateThread(function()
-        local street = lib.callback.await('hype-dispatch:client:streetName', src) or 'Test location'
+        local street = lib.callback.await('hype-dispatch:client:streetName', src) or locale('test.location')
 
         local list = only and { only } or TEST_ORDER
+        local samples = testLines()
         for i, kind in ipairs(list) do
             local settings = Config.Alerts[kind]
             if settings and settings.enabled then
@@ -289,15 +301,15 @@ RegisterCommand('dispatchtest', function(src, args)
                     type = kind,
                     coords = coords,
                     street = street,
-                    lines = TEST_LINES[kind] or {},
-                    description = ('[TEST] %s'):format(settings.title),
-                    caller = kind == 'officerdown' and 'Officer Test' or nil,
+                    lines = samples[kind] or {},
+                    description = locale('test.description', titleOf(kind, settings)),
+                    caller = kind == 'officerdown' and locale('test.officer') or nil,
                 }, nil, src)
                 Wait(1500)
             end
         end
 
-        Modules.Server.Notify.Send(src, 'Dispatch test finished', 'success')
+        Modules.Server.Notify.Send(src, locale('notify.test-finished'), 'success')
     end)
 end, true)
 
@@ -313,7 +325,7 @@ exports('SendAlert', function(data)
         caller = data.caller,
     }, {
         code = data.code or '10-00',
-        title = data.title or 'Alert',
+        title = data.title or locale('alerts.custom'),
         recipients = data.recipients or { 'leo' },
         priority = data.priority or 'medium',
         important = data.important,

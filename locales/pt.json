@@ -1,0 +1,86 @@
+{
+    "alerts": {
+        "shooting": "Disparos de arma de fogo",
+        "driveby": "Disparos de veículo em movimento",
+        "melee": "Briga em andamento",
+        "theft": "Arrombamento de veículo",
+        "carjack": "Roubo de veículo",
+        "explosion": "Explosão",
+        "persondown": "Pessoa ferida",
+        "officerdown": "Policial ferido",
+        "call911": "Chamada 911",
+        "call911ems": "Chamada de emergência médica",
+        "custom": "Alerta"
+    },
+    "lines": {
+        "male-suspect": "Suspeito do sexo masculino",
+        "female-suspect": "Suspeita do sexo feminino",
+        "needs-medical-help": "%s precisa de atendimento médico",
+        "someone": "Alguém",
+        "unknown-caller": "Solicitante desconhecido",
+        "explosion": "Explosão forte relatada"
+    },
+    "weapons": {
+        "handgun": "Pistola",
+        "submachine-gun": "Submetralhadora",
+        "assault-rifle": "Fuzil de assalto",
+        "shotgun": "Escopeta",
+        "sniper-rifle": "Fuzil de precisão",
+        "machine-gun": "Metralhadora",
+        "heavy-weapon": "Arma pesada"
+    },
+    "colors": {
+        "unknown": "Desconhecida",
+        "black": "Preto",
+        "white": "Branco",
+        "silver": "Prata",
+        "grey": "Cinza",
+        "red": "Vermelho",
+        "orange": "Laranja",
+        "yellow": "Amarelo",
+        "gold": "Dourado",
+        "green": "Verde",
+        "blue": "Azul",
+        "purple": "Roxo",
+        "pink": "Rosa",
+        "brown": "Marrom",
+        "beige": "Bege"
+    },
+    "common": {
+        "unknown": "Desconhecido",
+        "unknown-location": "Local desconhecido",
+        "dispatch": "Despacho"
+    },
+    "notify": {
+        "title": "Despacho",
+        "called-medical-help": "Você pediu atendimento médico",
+        "responding": "Respondendo a %s %s",
+        "call-usage": "Uso: /%s [o que aconteceu]",
+        "call-cooldown": "Aguarde um momento antes de ligar novamente",
+        "police-notified": "A polícia foi notificada",
+        "ems-notified": "O SAMU foi notificado",
+        "test-unknown-alert": "Alerta desconhecido. Use um destes: %s",
+        "test-finished": "Teste de despacho concluído"
+    },
+    "keybinds": {
+        "call-ems": "Chamar o SAMU enquanto caído",
+        "respond": "Responder ao último alerta de despacho"
+    },
+    "test": {
+        "description": "[TESTE] %s",
+        "location": "Local de teste",
+        "officer": "Policial Teste",
+        "person-down": "Homem, inconsciente",
+        "call911-message": "Tem alguém invadindo a minha casa!",
+        "call911ems-message": "Meu amigo desmaiou e não está respirando"
+    },
+    "ui": {
+        "police": "Polícia",
+        "ems": "SAMU",
+        "respond": "Responder",
+        "responding": "Respondendo",
+        "unknown-location": "Local desconhecido",
+        "distance-km": "%s km",
+        "distance-m": "%s m"
+    }
+}

@@ -26,17 +26,25 @@ local function streetOf(coords)
 end
 
 local function genderLine(ped)
-    return { icon = 'user', text = IsPedMale(ped) and 'Male suspect' or 'Female suspect' }
+    return { icon = 'user', text = IsPedMale(ped) and locale('lines.male-suspect') or locale('lines.female-suspect') }
 end
 
 local WEAPON_GROUPS = {
-    [416676503] = 'Handgun', [-957766203] = 'Submachine gun', [970310034] = 'Assault rifle', [860033945] = 'Shotgun',
-    [-1212426201] = 'Sniper rifle', [1159398588] = 'Machine gun', [-1569042529] = 'Heavy weapon',
+    [416676503] = 'handgun', [-957766203] = 'submachine-gun', [970310034] = 'assault-rifle', [860033945] = 'shotgun',
+    [-1212426201] = 'sniper-rifle', [1159398588] = 'machine-gun', [-1569042529] = 'heavy-weapon',
 }
 
 local function weaponLine(ped)
     local group = WEAPON_GROUPS[GetWeapontypeGroup(GetSelectedPedWeapon(ped))]
-    return group and { icon = 'gun', text = group } or nil
+    return group and { icon = 'gun', text = locale('weapons.' .. group) } or nil
+end
+
+-- Config.Colors holds English colour names; they double as ids for locales (colors.<name>) and the NUI swatches
+local function colorName(name)
+    if not name then return end
+    local key = 'colors.' .. name:lower()
+    local text = locale(key)
+    return text ~= key and text or name
 end
 
 local function vehicleLines(vehicle)
@@ -45,8 +53,8 @@ local function vehicleLines(vehicle)
     if label == 'NULL' then label = GetDisplayNameFromVehicleModel(model) end
 
     local primary, secondary = GetVehicleColours(vehicle)
-    local color = Config.Colors[primary] or 'Unknown'
-    local second = Config.Colors[secondary]
+    local color = colorName(Config.Colors[primary]) or locale('colors.unknown')
+    local second = colorName(Config.Colors[secondary])
     if second and second ~= color then color = ('%s / %s'):format(color, second) end
 
     local plate = (GetVehicleNumberPlateText(vehicle):gsub('^%s+', ''):gsub('%s+$', ''))
@@ -187,11 +195,11 @@ end)
 RegisterCommand('hype_dispatch_help', function()
     if not isDown() then return end
     TriggerServerEvent('hype-dispatch:server:help', { street = streetOf(GetEntityCoords(cache.ped)) })
-    Modules.Client.Notify.Send('You called for medical help', 'info')
+    Modules.Client.Notify.Send(locale('notify.called-medical-help'), 'info')
 end, false)
 
 if Config.Commands.downKey then
-    RegisterKeyMapping('hype_dispatch_help', 'Call EMS while down', 'keyboard', Config.Commands.downKey)
+    RegisterKeyMapping('hype_dispatch_help', locale('keybinds.call-ems'), 'keyboard', Config.Commands.downKey)
 end
 
 RegisterNetEvent('hype-dispatch:client:explosion', function(coords)
@@ -205,6 +213,21 @@ end)
 lib.callback.register('hype-dispatch:client:streetName', function()
     return streetOf(GetEntityCoords(cache.ped))
 end)
+
+local localesSent = false
+
+-- ox_lib language changed in game: send the new dictionary with the next NUI message
+AddEventHandler('ox_lib:setLocale', function() localesSent = false end)
+
+-- The NUI gets the locales once, right before the first message it receives.
+-- lib.getLocales() is the same dictionary locale() uses: en.json with the active language on top, flattened to 'a.b' keys.
+local function sendNui(message)
+    if not localesSent then
+        localesSent = true
+        SendNUIMessage({ action = 'locales', locales = lib.getLocales() })
+    end
+    SendNUIMessage(message)
+end
 
 local function addBlip(alert)
     local settings = alert.blip or {}
@@ -244,7 +267,7 @@ RegisterNetEvent('hype-dispatch:client:alert', function(alert)
     alert.distance = math.floor(#(GetEntityCoords(cache.ped) - vector3(alert.coords.x, alert.coords.y, alert.coords.z)))
 
     local duration = (Config.Display.duration or 8000) * (alert.important and 2 or 1)
-    SendNUIMessage({ action = 'alert', data = alert, duration = duration, max = Config.Display.max, key = Config.RespondKey })
+    sendNui({ action = 'alert', data = alert, duration = duration, max = Config.Display.max, key = Config.RespondKey })
     addBlip(alert)
 
     if Config.Display.sound then
@@ -260,10 +283,10 @@ RegisterCommand('hype_dispatch_respond', function()
 
     SetNewWaypoint(lastAlert.coords.x + 0.0, lastAlert.coords.y + 0.0)
     if lastAlert.callId then TriggerServerEvent('hype-dispatch:server:respond', lastAlert.callId) end
-    SendNUIMessage({ action = 'responding', id = lastAlert.id })
-    Modules.Client.Notify.Send(('Responding to %s %s'):format(lastAlert.code, lastAlert.title), 'success')
+    sendNui({ action = 'responding', id = lastAlert.id })
+    Modules.Client.Notify.Send(locale('notify.responding', lastAlert.code, lastAlert.title), 'success')
 end, false)
 
 if Config.RespondKey then
-    RegisterKeyMapping('hype_dispatch_respond', 'Respond to the latest dispatch alert', 'keyboard', Config.RespondKey)
+    RegisterKeyMapping('hype_dispatch_respond', locale('keybinds.respond'), 'keyboard', Config.RespondKey)
 end

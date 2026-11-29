@@ -1,0 +1,86 @@
+{
+    "alerts": {
+        "shooting": "إطلاق نار",
+        "driveby": "إطلاق نار من مركبة",
+        "melee": "شجار جارٍ",
+        "theft": "اقتحام مركبة",
+        "carjack": "سرقة مركبة بالإكراه",
+        "explosion": "انفجار",
+        "persondown": "شخص مصاب",
+        "officerdown": "ضابط مصاب",
+        "call911": "اتصال 911",
+        "call911ems": "اتصال طوارئ طبية",
+        "custom": "تنبيه"
+    },
+    "lines": {
+        "male-suspect": "مشتبه به ذكر",
+        "female-suspect": "مشتبه بها أنثى",
+        "needs-medical-help": "%s يحتاج إلى مساعدة طبية",
+        "someone": "شخص ما",
+        "unknown-caller": "متصل مجهول",
+        "explosion": "بلاغ عن انفجار قوي"
+    },
+    "weapons": {
+        "handgun": "مسدس",
+        "submachine-gun": "رشاش خفيف",
+        "assault-rifle": "بندقية هجومية",
+        "shotgun": "بندقية خرطوش",
+        "sniper-rifle": "بندقية قنص",
+        "machine-gun": "رشاش",
+        "heavy-weapon": "سلاح ثقيل"
+    },
+    "colors": {
+        "unknown": "غير معروف",
+        "black": "أسود",
+        "white": "أبيض",
+        "silver": "فضي",
+        "grey": "رمادي",
+        "red": "أحمر",
+        "orange": "برتقالي",
+        "yellow": "أصفر",
+        "gold": "ذهبي",
+        "green": "أخضر",
+        "blue": "أزرق",
+        "purple": "بنفسجي",
+        "pink": "وردي",
+        "brown": "بني",
+        "beige": "بيج"
+    },
+    "common": {
+        "unknown": "غير معروف",
+        "unknown-location": "موقع غير معروف",
+        "dispatch": "العمليات"
+    },
+    "notify": {
+        "title": "العمليات",
+        "called-medical-help": "طلبت مساعدة طبية",
+        "responding": "الاستجابة إلى %s %s",
+        "call-usage": "الاستخدام: /%s [ماذا حدث]",
+        "call-cooldown": "انتظر قليلًا قبل الاتصال مجددًا",
+        "police-notified": "تم إبلاغ الشرطة",
+        "ems-notified": "تم إبلاغ الإسعاف",
+        "test-unknown-alert": "تنبيه غير معروف. استخدم أحد: %s",
+        "test-finished": "انتهى اختبار العمليات"
+    },
+    "keybinds": {
+        "call-ems": "طلب الإسعاف أثناء الإصابة",
+        "respond": "الاستجابة لآخر تنبيه من العمليات"
+    },
+    "test": {
+        "description": "[اختبار] %s",
+        "location": "موقع اختبار",
+        "officer": "ضابط اختبار",
+        "person-down": "ذكر، فاقد للوعي",
+        "call911-message": "أحدهم يقتحم منزلي!",
+        "call911ems-message": "صديقي انهار ولا يتنفس"
+    },
+    "ui": {
+        "police": "الشرطة",
+        "ems": "الإسعاف",
+        "respond": "استجابة",
+        "responding": "مستجيب",
+        "unknown-location": "موقع غير معروف",
+        "distance-km": "%s كم",
+        "distance-m": "%s م"
+    }
+}

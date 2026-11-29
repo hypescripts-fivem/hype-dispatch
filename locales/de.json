@@ -1,0 +1,86 @@
+{
+    "alerts": {
+        "shooting": "Schüsse gefallen",
+        "driveby": "Schüsse aus Fahrzeug",
+        "melee": "Schlägerei im Gange",
+        "theft": "Fahrzeugaufbruch",
+        "carjack": "Fahrzeugraub",
+        "explosion": "Explosion",
+        "persondown": "Person verletzt",
+        "officerdown": "Beamter verletzt",
+        "call911": "Notruf 911",
+        "call911ems": "Medizinischer Notruf",
+        "custom": "Alarm"
+    },
+    "lines": {
+        "male-suspect": "Männlicher Verdächtiger",
+        "female-suspect": "Weibliche Verdächtige",
+        "needs-medical-help": "%s benötigt medizinische Hilfe",
+        "someone": "Jemand",
+        "unknown-caller": "Unbekannter Anrufer",
+        "explosion": "Laute Explosion gemeldet"
+    },
+    "weapons": {
+        "handgun": "Pistole",
+        "submachine-gun": "Maschinenpistole",
+        "assault-rifle": "Sturmgewehr",
+        "shotgun": "Schrotflinte",
+        "sniper-rifle": "Scharfschützengewehr",
+        "machine-gun": "Maschinengewehr",
+        "heavy-weapon": "Schwere Waffe"
+    },
+    "colors": {
+        "unknown": "Unbekannt",
+        "black": "Schwarz",
+        "white": "Weiß",
+        "silver": "Silber",
+        "grey": "Grau",
+        "red": "Rot",
+        "orange": "Orange",
+        "yellow": "Gelb",
+        "gold": "Gold",
+        "green": "Grün",
+        "blue": "Blau",
+        "purple": "Lila",
+        "pink": "Pink",
+        "brown": "Braun",
+        "beige": "Beige"
+    },
+    "common": {
+        "unknown": "Unbekannt",
+        "unknown-location": "Unbekannter Ort",
+        "dispatch": "Leitstelle"
+    },
+    "notify": {
+        "title": "Leitstelle",
+        "called-medical-help": "Du hast medizinische Hilfe gerufen",
+        "responding": "Unterwegs zu %s %s",
+        "call-usage": "Verwendung: /%s [was passiert ist]",
+        "call-cooldown": "Warte kurz, bevor du erneut anrufst",
+        "police-notified": "Die Polizei wurde verständigt",
+        "ems-notified": "Der Rettungsdienst wurde verständigt",
+        "test-unknown-alert": "Unbekannter Alarm. Verwende einen von: %s",
+        "test-finished": "Leitstellentest beendet"
+    },
+    "keybinds": {
+        "call-ems": "Rettungsdienst rufen, wenn bewusstlos",
+        "respond": "Auf letzten Leitstellenalarm ausrücken"
+    },
+    "test": {
+        "description": "[TEST] %s",
+        "location": "Testort",
+        "officer": "Testbeamter",
+        "person-down": "Männlich, bewusstlos",
+        "call911-message": "Jemand bricht in mein Haus ein!",
+        "call911ems-message": "Mein Freund ist zusammengebrochen und atmet nicht"
+    },
+    "ui": {
+        "police": "Polizei",
+        "ems": "EMS",
+        "respond": "Ausrücken",
+        "responding": "Unterwegs",
+        "unknown-location": "Unbekannter Ort",
+        "distance-km": "%s km",
+        "distance-m": "%s m"
+    }
+}

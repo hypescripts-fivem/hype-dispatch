@@ -38,45 +38,46 @@ return {
     -- Detected crimes. chance = report chance with ~6 witnesses (scales with the crowd), cooldown = seconds per player.
     -- recipients: 'leo' and/or 'ems'. priority: 'high' | 'medium' | 'low' (MDT call priority).
     -- blip: GTA blip sprite / colour / scale (linden_outlawalert sprites / colour 84, smaller scale)
+    -- Titles come from locales/*.json (alerts.<name>). Add title = '...' to an alert to override it for every language.
     Alerts = {
         shooting = {
-            enabled = true, code = '10-13', title = 'Shots fired', chance = 0.85, cooldown = 30,
+            enabled = true, code = '10-13', chance = 0.85, cooldown = 30,
             recipients = { 'leo' }, priority = 'high', blip = { sprite = 648, color = 84, scale = 1.0 },
         },
         driveby = {
-            enabled = true, code = '10-13', title = 'Drive-by shooting', chance = 0.85, cooldown = 30,
+            enabled = true, code = '10-13', chance = 0.85, cooldown = 30,
             recipients = { 'leo' }, priority = 'high', blip = { sprite = 649, color = 84, scale = 1.0 },
         },
         melee = {
-            enabled = true, code = '10-10', title = 'Fight in progress', chance = 0.5, cooldown = 60,
+            enabled = true, code = '10-10', chance = 0.5, cooldown = 60,
             recipients = { 'leo' }, priority = 'medium', blip = { sprite = 652, color = 84, scale = 1.0 },
         },
         theft = {
-            enabled = true, code = '10-16', title = 'Vehicle break-in', chance = 0.6, cooldown = 60,
+            enabled = true, code = '10-16', chance = 0.6, cooldown = 60,
             recipients = { 'leo' }, priority = 'medium', blip = { sprite = 651, color = 84, scale = 1.0 },
         },
         carjack = {
-            enabled = true, code = '10-16', title = 'Carjacking', chance = 0.9, cooldown = 45,
+            enabled = true, code = '10-16', chance = 0.9, cooldown = 45,
             recipients = { 'leo' }, priority = 'high', blip = { sprite = 651, color = 84, scale = 1.0 },
         },
         explosion = {
-            enabled = true, code = '10-80', title = 'Explosion', chance = 1.0, cooldown = 30,
+            enabled = true, code = '10-80', chance = 1.0, cooldown = 30,
             recipients = { 'leo', 'ems' }, priority = 'high', blip = { sprite = 436, color = 84, scale = 1.0 },
         },
         persondown = {
-            enabled = true, code = '10-52', title = 'Person injured', chance = 0.7, cooldown = 90,
+            enabled = true, code = '10-52', chance = 0.7, cooldown = 90,
             recipients = { 'ems' }, priority = 'high', blip = { sprite = 153, color = 84, scale = 1.0 },
         },
         officerdown = {
-            enabled = true, code = '10-99', title = 'Officer down', chance = 1.0, cooldown = 60, important = true,
+            enabled = true, code = '10-99', chance = 1.0, cooldown = 60, important = true,
             recipients = { 'leo', 'ems' }, priority = 'high', blip = { sprite = 653, color = 84, scale = 1.0 },
         },
         call911 = {
-            enabled = true, code = '911', title = '911 call', recipients = { 'leo' }, priority = 'medium',
+            enabled = true, code = '911', recipients = { 'leo' }, priority = 'medium',
             blip = { sprite = 480, color = 84, scale = 1.2 },
         },
         call911ems = {
-            enabled = true, code = '911', title = 'Medical emergency call', recipients = { 'ems' }, priority = 'high',
+            enabled = true, code = '911', recipients = { 'ems' }, priority = 'high',
             blip = { sprite = 480, color = 84, scale = 1.2 },
         },
     },
@@ -100,7 +101,7 @@ return {
         downKey = 'G',         -- While dead / in last stand: call EMS (no witnesses needed)
     },
 
-    -- Vehicle colour index -> name (used on vehicle alerts)
+    -- Vehicle colour index -> colour name (used on vehicle alerts). Shown through locales/*.json (colors.<name>); names without a locale entry are shown as written
     Colors = {
         [0] = 'Black', [1] = 'Black', [2] = 'Black', [3] = 'Silver', [4] = 'Silver', [5] = 'Silver', [6] = 'Grey', [7] = 'Silver',
         [8] = 'Silver', [9] = 'Silver', [10] = 'Grey', [11] = 'Grey', [12] = 'Black', [13] = 'Grey', [14] = 'Grey', [15] = 'Black',

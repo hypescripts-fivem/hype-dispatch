@@ -1,0 +1,86 @@
+{
+    "alerts": {
+        "shooting": "गोलीबारी",
+        "driveby": "ड्राइव-बाय गोलीबारी",
+        "melee": "लड़ाई जारी है",
+        "theft": "वाहन में सेंधमारी",
+        "carjack": "कारजैकिंग",
+        "explosion": "धमाका",
+        "persondown": "व्यक्ति घायल",
+        "officerdown": "ऑफिसर घायल",
+        "call911": "911 कॉल",
+        "call911ems": "मेडिकल इमरजेंसी कॉल",
+        "custom": "अलर्ट"
+    },
+    "lines": {
+        "male-suspect": "पुरुष संदिग्ध",
+        "female-suspect": "महिला संदिग्ध",
+        "needs-medical-help": "%s को मेडिकल मदद चाहिए",
+        "someone": "कोई व्यक्ति",
+        "unknown-caller": "अज्ञात कॉलर",
+        "explosion": "ज़ोरदार धमाके की सूचना"
+    },
+    "weapons": {
+        "handgun": "पिस्तौल",
+        "submachine-gun": "सबमशीन गन",
+        "assault-rifle": "असॉल्ट राइफ़ल",
+        "shotgun": "शॉटगन",
+        "sniper-rifle": "स्नाइपर राइफ़ल",
+        "machine-gun": "मशीन गन",
+        "heavy-weapon": "भारी हथियार"
+    },
+    "colors": {
+        "unknown": "अज्ञात",
+        "black": "काला",
+        "white": "सफ़ेद",
+        "silver": "सिल्वर",
+        "grey": "ग्रे",
+        "red": "लाल",
+        "orange": "नारंगी",
+        "yellow": "पीला",
+        "gold": "सुनहरा",
+        "green": "हरा",
+        "blue": "नीला",
+        "purple": "बैंगनी",
+        "pink": "गुलाबी",
+        "brown": "भूरा",
+        "beige": "बेज"
+    },
+    "common": {
+        "unknown": "अज्ञात",
+        "unknown-location": "अज्ञात स्थान",
+        "dispatch": "डिस्पैच"
+    },
+    "notify": {
+        "title": "डिस्पैच",
+        "called-medical-help": "आपने मेडिकल मदद बुलाई",
+        "responding": "%s %s पर रिस्पॉन्ड कर रहे हैं",
+        "call-usage": "उपयोग: /%s [क्या हुआ]",
+        "call-cooldown": "दोबारा कॉल करने से पहले थोड़ा रुकें",
+        "police-notified": "पुलिस को सूचित कर दिया गया है",
+        "ems-notified": "EMS को सूचित कर दिया गया है",
+        "test-unknown-alert": "अज्ञात अलर्ट। इनमें से कोई एक चुनें: %s",
+        "test-finished": "डिस्पैच टेस्ट पूरा हुआ"
+    },
+    "keybinds": {
+        "call-ems": "घायल होने पर EMS बुलाएँ",
+        "respond": "नवीनतम डिस्पैच अलर्ट पर रिस्पॉन्ड करें"
+    },
+    "test": {
+        "description": "[टेस्ट] %s",
+        "location": "टेस्ट स्थान",
+        "officer": "ऑफिसर टेस्ट",
+        "person-down": "पुरुष, बेहोश",
+        "call911-message": "कोई मेरे घर में घुस रहा है!",
+        "call911ems-message": "मेरा दोस्त गिर पड़ा है और साँस नहीं ले रहा"
+    },
+    "ui": {
+        "police": "पुलिस",
+        "ems": "EMS",
+        "respond": "रिस्पॉन्ड",
+        "responding": "रिस्पॉन्ड कर रहे",
+        "unknown-location": "अज्ञात स्थान",
+        "distance-km": "%s किमी",
+        "distance-m": "%s मी"
+    }
+}

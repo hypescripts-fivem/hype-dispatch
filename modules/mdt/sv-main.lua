@@ -60,7 +60,7 @@ Adapters['wasabi_mdt'] = {
             coords = data.coords,
             priority = PRIORITY_NUMBER[data.priority] or tonumber(data.priority) or 1,
             code = data.code,
-            senderName = data.caller or 'Dispatch',
+            senderName = data.caller or locale('common.dispatch'),
         })
 
         return type(dispatch) == 'table' and (dispatch.id or dispatch.dispatch_number) or nil
@@ -80,7 +80,7 @@ Adapters['redutzu-mdt'] = {
             type = REDUTZU_TYPES[data.alertType] or data.alertType or 'custom',
             code = data.code or '10-00',
             priority = data.priority or 'medium',
-            title = data.title or 'Alert',
+            title = data.title or locale('alerts.custom'),
             description = data.description,
             location = data.location,
             coords = data.coords,
@@ -120,10 +120,10 @@ Adapters['lb-tablet'] = {
         local id = exports[resource]:AddDispatch({
             priority = data.priority or 'medium',
             code = data.code or '10-00',
-            title = data.title or 'Alert',
+            title = data.title or locale('alerts.custom'),
             description = data.description or '',
             location = {
-                label = data.location or 'Unknown location',
+                label = data.location or locale('common.unknown-location'),
                 coords = vector2(data.coords.x, data.coords.y),
             },
             time = LB_DISPATCH_TIME,

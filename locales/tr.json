@@ -1,0 +1,86 @@
+{
+    "alerts": {
+        "shooting": "Silah sesi",
+        "driveby": "Araçtan ateş açma",
+        "melee": "Kavga ihbarı",
+        "theft": "Araç soyma",
+        "carjack": "Araç gaspı",
+        "explosion": "Patlama",
+        "persondown": "Yaralı kişi",
+        "officerdown": "Memur yaralandı",
+        "call911": "911 çağrısı",
+        "call911ems": "Tıbbi acil çağrısı",
+        "custom": "İhbar"
+    },
+    "lines": {
+        "male-suspect": "Erkek şüpheli",
+        "female-suspect": "Kadın şüpheli",
+        "needs-medical-help": "%s tıbbi yardıma ihtiyaç duyuyor",
+        "someone": "Biri",
+        "unknown-caller": "Bilinmeyen arayan",
+        "explosion": "Şiddetli patlama bildirildi"
+    },
+    "weapons": {
+        "handgun": "Tabanca",
+        "submachine-gun": "Hafif makineli",
+        "assault-rifle": "Taarruz tüfeği",
+        "shotgun": "Pompalı tüfek",
+        "sniper-rifle": "Keskin nişancı tüfeği",
+        "machine-gun": "Makineli tüfek",
+        "heavy-weapon": "Ağır silah"
+    },
+    "colors": {
+        "unknown": "Bilinmiyor",
+        "black": "Siyah",
+        "white": "Beyaz",
+        "silver": "Gümüş",
+        "grey": "Gri",
+        "red": "Kırmızı",
+        "orange": "Turuncu",
+        "yellow": "Sarı",
+        "gold": "Altın",
+        "green": "Yeşil",
+        "blue": "Mavi",
+        "purple": "Mor",
+        "pink": "Pembe",
+        "brown": "Kahverengi",
+        "beige": "Bej"
+    },
+    "common": {
+        "unknown": "Bilinmiyor",
+        "unknown-location": "Bilinmeyen konum",
+        "dispatch": "Merkez"
+    },
+    "notify": {
+        "title": "Merkez",
+        "called-medical-help": "Tıbbi yardım çağırdın",
+        "responding": "Müdahale ediliyor: %s %s",
+        "call-usage": "Kullanım: /%s [ne oldu]",
+        "call-cooldown": "Tekrar aramadan önce biraz bekle",
+        "police-notified": "Polise haber verildi",
+        "ems-notified": "EMS'e haber verildi",
+        "test-unknown-alert": "Bilinmeyen ihbar. Şunlardan birini kullan: %s",
+        "test-finished": "Merkez testi tamamlandı"
+    },
+    "keybinds": {
+        "call-ems": "Yerdeyken EMS çağır",
+        "respond": "Son merkez ihbarına müdahale et"
+    },
+    "test": {
+        "description": "[TEST] %s",
+        "location": "Test konumu",
+        "officer": "Memur Test",
+        "person-down": "Erkek, bilinçsiz",
+        "call911-message": "Biri evime zorla giriyor!",
+        "call911ems-message": "Arkadaşım yere yığıldı ve nefes almıyor"
+    },
+    "ui": {
+        "police": "Polis",
+        "ems": "EMS",
+        "respond": "Müdahale et",
+        "responding": "Müdahalede",
+        "unknown-location": "Bilinmeyen konum",
+        "distance-km": "%s km",
+        "distance-m": "%s m"
+    }
+}

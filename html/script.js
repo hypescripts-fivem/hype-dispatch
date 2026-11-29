@@ -1,5 +1,28 @@
 const container = document.getElementById('alerts');
 
+// Locales from the client (action 'locales', sent once before the first message): flat ('a.b') or nested keys
+let locales = {};
+
+const lookup = (key) => {
+    if (typeof locales[key] === 'string') return locales[key];
+    const value = key.split('.').reduce((node, part) => (node && typeof node === 'object' ? node[part] : undefined), locales);
+    return typeof value === 'string' ? value : undefined;
+};
+
+// Same placeholders as ox_lib locale(): %s / %d filled in order, %% is a literal %. Missing key -> the key itself.
+function t(key, ...args) {
+    const value = lookup(key);
+    if (value === undefined) return key;
+
+    let index = 0;
+    return value.replace(/%%|%[sd]/g, (match) => {
+        if (match === '%%') return '%';
+        if (index >= args.length) return match;
+        const arg = args[index++];
+        return match === '%d' ? String(Math.floor(Number(arg))) : String(arg);
+    });
+}
+
 const ICONS = {
     crosshair: '<circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/>',
     car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
@@ -35,6 +58,20 @@ const COLORS = {
     gold: '#ca8a04', green: '#16a34a', blue: '#2563eb', purple: '#7c3aed', pink: '#ec4899', brown: '#78350f', beige: '#d6c7a1',
 };
 
+// Colour names arrive translated (colors.<name>), so swatches match both the English and the translated name
+let colorNames = {};
+
+function setLocales(data) {
+    locales = data && typeof data === 'object' ? data : {};
+    colorNames = {};
+    Object.entries(COLORS).forEach(([name, hex]) => {
+        colorNames[name] = hex;
+        colorNames[t(`colors.${name}`).toLowerCase()] = hex;
+    });
+}
+
+setLocales({});
+
 const icon = (name) =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.info}</svg>`;
 
@@ -54,7 +91,7 @@ function chip(line) {
     if (line.icon === 'palette') {
         const dots = String(line.text)
             .split('/')
-            .map((name) => COLORS[name.trim().toLowerCase()])
+            .map((name) => colorNames[name.trim().toLowerCase()])
             .filter(Boolean)
             .map((color) => `<i class="swatch" style="background:${color}"></i>`)
             .join('');
@@ -65,7 +102,7 @@ function chip(line) {
     return `<span class="chip${wide ? ' wide' : ''}">${icon(line.icon === 'globe' ? 'pin' : line.icon)}<span>${escape(line.text)}</span></span>`;
 }
 
-const formatDistance = (meters) => (meters >= 1000 ? `${(meters / 1000).toFixed(1)} km` : `${meters} m`);
+const formatDistance = (meters) => (meters >= 1000 ? t('ui.distance-km', (meters / 1000).toFixed(1)) : t('ui.distance-m', meters));
 
 function remove(slot) {
     if (!slot.isConnected || slot.dataset.leaving) return;
@@ -94,15 +131,15 @@ function show(alert, duration, max, key) {
                     </div>
                     <div class="where">
                         ${icon('pin')}
-                        <span class="street">${escape(alert.street || 'Unknown location')}</span>
+                        <span class="street">${escape(alert.street || t('ui.unknown-location'))}</span>
                         ${typeof alert.distance === 'number' ? `<span class="distance">${formatDistance(alert.distance)}</span>` : ''}
                     </div>
                     ${alert.lines && alert.lines.length ? `<div class="chips">${alert.lines.map(chip).join('')}</div>` : ''}
                 </div>
             </div>
             <div class="foot">
-                <span class="channel">${alert.channel === 'ems' ? 'EMS' : 'Police'}</span>
-                ${key ? `<span class="respond"><span class="key">${escape(key)}</span><span class="respond-text">Respond</span></span>` : ''}
+                <span class="channel">${escape(alert.channel === 'ems' ? t('ui.ems') : t('ui.police'))}</span>
+                ${key ? `<span class="respond"><span class="key">${escape(key)}</span><span class="respond-text">${escape(t('ui.respond'))}</span></span>` : ''}
             </div>
             <div class="timer"></div>
         </div>
@@ -131,7 +168,7 @@ function responding(id) {
     const card = slot.firstElementChild;
     card.classList.add('responding');
     const foot = card.querySelector('.foot');
-    const html = '<span class="respond"><span class="key">✓</span><span>Responding</span></span>';
+    const html = `<span class="respond"><span class="key">✓</span><span>${escape(t('ui.responding'))}</span></span>`;
     const hint = card.querySelector('.respond');
     if (hint) hint.outerHTML = html;
     else foot.insertAdjacentHTML('beforeend', html);
@@ -139,6 +176,7 @@ function responding(id) {
 
 window.addEventListener('message', ({ data }) => {
     if (!data) return;
-    if (data.action === 'alert') show(data.data, data.duration, data.max, data.key);
+    if (data.action === 'locales') setLocales(data.locales);
+    else if (data.action === 'alert') show(data.data, data.duration, data.max, data.key);
     else if (data.action === 'responding') responding(data.id);
 });

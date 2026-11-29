@@ -68,6 +68,8 @@ the way linden_outlawalert did it, and every alert also opens a dispatch call in
 **2. Start it** in `server.cfg`, after its dependencies:
 
 ```cfg
+setr ox:locale "en"     # en, tr, de, es, fr, pt, ar, zh, hi, bn
+
 ensure ox_lib
 ensure qbx_core          # or qb-core / es_extended
 ensure hype-mdt          # optional, or another supported MDT

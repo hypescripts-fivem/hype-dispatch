@@ -1,0 +1,86 @@
+{
+    "alerts": {
+        "shooting": "Disparos",
+        "driveby": "Tiroteo desde vehículo",
+        "melee": "Pelea en curso",
+        "theft": "Robo en vehículo",
+        "carjack": "Robo de vehículo con violencia",
+        "explosion": "Explosión",
+        "persondown": "Persona herida",
+        "officerdown": "Agente caído",
+        "call911": "Llamada al 911",
+        "call911ems": "Llamada de emergencia médica",
+        "custom": "Alerta"
+    },
+    "lines": {
+        "male-suspect": "Sospechoso varón",
+        "female-suspect": "Sospechosa mujer",
+        "needs-medical-help": "%s necesita asistencia médica",
+        "someone": "Alguien",
+        "unknown-caller": "Llamante desconocido",
+        "explosion": "Se reporta una fuerte explosión"
+    },
+    "weapons": {
+        "handgun": "Pistola",
+        "submachine-gun": "Subfusil",
+        "assault-rifle": "Fusil de asalto",
+        "shotgun": "Escopeta",
+        "sniper-rifle": "Rifle de francotirador",
+        "machine-gun": "Ametralladora",
+        "heavy-weapon": "Arma pesada"
+    },
+    "colors": {
+        "unknown": "Desconocido",
+        "black": "Negro",
+        "white": "Blanco",
+        "silver": "Plateado",
+        "grey": "Gris",
+        "red": "Rojo",
+        "orange": "Naranja",
+        "yellow": "Amarillo",
+        "gold": "Dorado",
+        "green": "Verde",
+        "blue": "Azul",
+        "purple": "Morado",
+        "pink": "Rosa",
+        "brown": "Marrón",
+        "beige": "Beis"
+    },
+    "common": {
+        "unknown": "Desconocido",
+        "unknown-location": "Ubicación desconocida",
+        "dispatch": "Central"
+    },
+    "notify": {
+        "title": "Central",
+        "called-medical-help": "Has pedido asistencia médica",
+        "responding": "Respondiendo a %s %s",
+        "call-usage": "Uso: /%s [qué ha pasado]",
+        "call-cooldown": "Espera un momento antes de volver a llamar",
+        "police-notified": "Se ha avisado a la policía",
+        "ems-notified": "Se ha avisado a EMS",
+        "test-unknown-alert": "Alerta desconocida. Usa una de: %s",
+        "test-finished": "Prueba de central finalizada"
+    },
+    "keybinds": {
+        "call-ems": "Llamar a EMS estando abatido",
+        "respond": "Responder a la última alerta de central"
+    },
+    "test": {
+        "description": "[PRUEBA] %s",
+        "location": "Ubicación de prueba",
+        "officer": "Agente de prueba",
+        "person-down": "Varón, inconsciente",
+        "call911-message": "¡Alguien está entrando en mi casa!",
+        "call911ems-message": "Mi amigo se ha desplomado y no respira"
+    },
+    "ui": {
+        "police": "Policía",
+        "ems": "EMS",
+        "respond": "Responder",
+        "responding": "En camino",
+        "unknown-location": "Ubicación desconocida",
+        "distance-km": "%s km",
+        "distance-m": "%s m"
+    }
+}

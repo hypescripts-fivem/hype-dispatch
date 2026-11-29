@@ -1,0 +1,86 @@
+{
+    "alerts": {
+        "shooting": "গুলি চলেছে",
+        "driveby": "ড্রাইভ-বাই গুলি",
+        "melee": "মারামারি চলছে",
+        "theft": "গাড়িতে ভাঙচুর-চুরি",
+        "carjack": "গাড়ি ছিনতাই",
+        "explosion": "বিস্ফোরণ",
+        "persondown": "ব্যক্তি আহত",
+        "officerdown": "অফিসার আহত",
+        "call911": "911 কল",
+        "call911ems": "জরুরি চিকিৎসা কল",
+        "custom": "সতর্কতা"
+    },
+    "lines": {
+        "male-suspect": "পুরুষ সন্দেহভাজন",
+        "female-suspect": "নারী সন্দেহভাজন",
+        "needs-medical-help": "%s-এর চিকিৎসা সহায়তা দরকার",
+        "someone": "কেউ একজন",
+        "unknown-caller": "অজানা কলার",
+        "explosion": "জোরালো বিস্ফোরণের খবর পাওয়া গেছে"
+    },
+    "weapons": {
+        "handgun": "হ্যান্ডগান",
+        "submachine-gun": "সাবমেশিন গান",
+        "assault-rifle": "অ্যাসল্ট রাইফেল",
+        "shotgun": "শটগান",
+        "sniper-rifle": "স্নাইপার রাইফেল",
+        "machine-gun": "মেশিন গান",
+        "heavy-weapon": "ভারী অস্ত্র"
+    },
+    "colors": {
+        "unknown": "অজানা",
+        "black": "কালো",
+        "white": "সাদা",
+        "silver": "রুপালি",
+        "grey": "ধূসর",
+        "red": "লাল",
+        "orange": "কমলা",
+        "yellow": "হলুদ",
+        "gold": "সোনালি",
+        "green": "সবুজ",
+        "blue": "নীল",
+        "purple": "বেগুনি",
+        "pink": "গোলাপি",
+        "brown": "বাদামি",
+        "beige": "বেইজ"
+    },
+    "common": {
+        "unknown": "অজানা",
+        "unknown-location": "অজানা লোকেশন",
+        "dispatch": "ডিসপ্যাচ"
+    },
+    "notify": {
+        "title": "ডিসপ্যাচ",
+        "called-medical-help": "আপনি চিকিৎসা সহায়তা চেয়েছেন",
+        "responding": "%s %s-এ সাড়া দিচ্ছেন",
+        "call-usage": "ব্যবহার: /%s [কী ঘটেছে]",
+        "call-cooldown": "আবার কল করার আগে একটু অপেক্ষা করুন",
+        "police-notified": "পুলিশকে জানানো হয়েছে",
+        "ems-notified": "EMS-কে জানানো হয়েছে",
+        "test-unknown-alert": "অজানা সতর্কতা। এগুলোর একটি ব্যবহার করুন: %s",
+        "test-finished": "ডিসপ্যাচ টেস্ট শেষ"
+    },
+    "keybinds": {
+        "call-ems": "আহত অবস্থায় EMS ডাকুন",
+        "respond": "সর্বশেষ ডিসপ্যাচ সতর্কতায় সাড়া দিন"
+    },
+    "test": {
+        "description": "[টেস্ট] %s",
+        "location": "টেস্ট লোকেশন",
+        "officer": "অফিসার টেস্ট",
+        "person-down": "পুরুষ, অচেতন",
+        "call911-message": "কেউ আমার বাড়িতে ঢুকে পড়ছে!",
+        "call911ems-message": "আমার বন্ধু পড়ে গেছে, শ্বাস নিচ্ছে না"
+    },
+    "ui": {
+        "police": "পুলিশ",
+        "ems": "EMS",
+        "respond": "সাড়া দিন",
+        "responding": "সাড়া দিচ্ছেন",
+        "unknown-location": "অজানা লোকেশন",
+        "distance-km": "%s কিমি",
+        "distance-m": "%s মি"
+    }
+}

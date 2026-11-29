@@ -1,0 +1,86 @@
+{
+    "alerts": {
+        "shooting": "Shots fired",
+        "driveby": "Drive-by shooting",
+        "melee": "Fight in progress",
+        "theft": "Vehicle break-in",
+        "carjack": "Carjacking",
+        "explosion": "Explosion",
+        "persondown": "Person injured",
+        "officerdown": "Officer down",
+        "call911": "911 call",
+        "call911ems": "Medical emergency call",
+        "custom": "Alert"
+    },
+    "lines": {
+        "male-suspect": "Male suspect",
+        "female-suspect": "Female suspect",
+        "needs-medical-help": "%s needs medical help",
+        "someone": "Someone",
+        "unknown-caller": "Unknown caller",
+        "explosion": "Loud explosion reported"
+    },
+    "weapons": {
+        "handgun": "Handgun",
+        "submachine-gun": "Submachine gun",
+        "assault-rifle": "Assault rifle",
+        "shotgun": "Shotgun",
+        "sniper-rifle": "Sniper rifle",
+        "machine-gun": "Machine gun",
+        "heavy-weapon": "Heavy weapon"
+    },
+    "colors": {
+        "unknown": "Unknown",
+        "black": "Black",
+        "white": "White",
+        "silver": "Silver",
+        "grey": "Grey",
+        "red": "Red",
+        "orange": "Orange",
+        "yellow": "Yellow",
+        "gold": "Gold",
+        "green": "Green",
+        "blue": "Blue",
+        "purple": "Purple",
+        "pink": "Pink",
+        "brown": "Brown",
+        "beige": "Beige"
+    },
+    "common": {
+        "unknown": "Unknown",
+        "unknown-location": "Unknown location",
+        "dispatch": "Dispatch"
+    },
+    "notify": {
+        "title": "Dispatch",
+        "called-medical-help": "You called for medical help",
+        "responding": "Responding to %s %s",
+        "call-usage": "Usage: /%s [what happened]",
+        "call-cooldown": "Wait a moment before calling again",
+        "police-notified": "Police have been notified",
+        "ems-notified": "EMS has been notified",
+        "test-unknown-alert": "Unknown alert. Use one of: %s",
+        "test-finished": "Dispatch test finished"
+    },
+    "keybinds": {
+        "call-ems": "Call EMS while down",
+        "respond": "Respond to the latest dispatch alert"
+    },
+    "test": {
+        "description": "[TEST] %s",
+        "location": "Test location",
+        "officer": "Officer Test",
+        "person-down": "Male, unconscious",
+        "call911-message": "Someone is breaking into my house!",
+        "call911ems-message": "My friend collapsed and is not breathing"
+    },
+    "ui": {
+        "police": "Police",
+        "ems": "EMS",
+        "respond": "Respond",
+        "responding": "Responding",
+        "unknown-location": "Unknown location",
+        "distance-km": "%s km",
+        "distance-m": "%s m"
+    }
+}

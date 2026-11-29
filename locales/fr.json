@@ -1,0 +1,86 @@
+{
+    "alerts": {
+        "shooting": "Coups de feu",
+        "driveby": "Fusillade depuis un véhicule",
+        "melee": "Bagarre en cours",
+        "theft": "Effraction de véhicule",
+        "carjack": "Car-jacking",
+        "explosion": "Explosion",
+        "persondown": "Personne blessée",
+        "officerdown": "Agent à terre",
+        "call911": "Appel 911",
+        "call911ems": "Appel d'urgence médicale",
+        "custom": "Alerte"
+    },
+    "lines": {
+        "male-suspect": "Suspect homme",
+        "female-suspect": "Suspecte femme",
+        "needs-medical-help": "%s a besoin d'une assistance médicale",
+        "someone": "Quelqu'un",
+        "unknown-caller": "Appelant inconnu",
+        "explosion": "Forte explosion signalée"
+    },
+    "weapons": {
+        "handgun": "Arme de poing",
+        "submachine-gun": "Pistolet-mitrailleur",
+        "assault-rifle": "Fusil d'assaut",
+        "shotgun": "Fusil à pompe",
+        "sniper-rifle": "Fusil de précision",
+        "machine-gun": "Mitrailleuse",
+        "heavy-weapon": "Arme lourde"
+    },
+    "colors": {
+        "unknown": "Inconnue",
+        "black": "Noir",
+        "white": "Blanc",
+        "silver": "Argent",
+        "grey": "Gris",
+        "red": "Rouge",
+        "orange": "Orange",
+        "yellow": "Jaune",
+        "gold": "Or",
+        "green": "Vert",
+        "blue": "Bleu",
+        "purple": "Violet",
+        "pink": "Rose",
+        "brown": "Marron",
+        "beige": "Beige"
+    },
+    "common": {
+        "unknown": "Inconnu",
+        "unknown-location": "Lieu inconnu",
+        "dispatch": "Dispatch"
+    },
+    "notify": {
+        "title": "Dispatch",
+        "called-medical-help": "Vous avez appelé les secours",
+        "responding": "En route : %s %s",
+        "call-usage": "Utilisation : /%s [ce qui s'est passé]",
+        "call-cooldown": "Patientez avant de rappeler",
+        "police-notified": "La police a été prévenue",
+        "ems-notified": "Les EMS ont été prévenus",
+        "test-unknown-alert": "Alerte inconnue. Utilisez l'une de : %s",
+        "test-finished": "Test du dispatch terminé"
+    },
+    "keybinds": {
+        "call-ems": "Appeler les EMS à terre",
+        "respond": "Répondre à la dernière alerte dispatch"
+    },
+    "test": {
+        "description": "[TEST] %s",
+        "location": "Lieu de test",
+        "officer": "Agent Test",
+        "person-down": "Homme, inconscient",
+        "call911-message": "Quelqu'un est en train d'entrer chez moi par effraction !",
+        "call911ems-message": "Mon ami s'est effondré et ne respire plus"
+    },
+    "ui": {
+        "police": "Police",
+        "ems": "EMS",
+        "respond": "Répondre",
+        "responding": "En route",
+        "unknown-location": "Lieu inconnu",
+        "distance-km": "%s km",
+        "distance-m": "%s m"
+    }
+}

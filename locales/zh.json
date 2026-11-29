@@ -1,0 +1,86 @@
+{
+    "alerts": {
+        "shooting": "发生枪击",
+        "driveby": "驾车枪击",
+        "melee": "斗殴进行中",
+        "theft": "车辆被撬",
+        "carjack": "劫车",
+        "explosion": "爆炸",
+        "persondown": "有人受伤",
+        "officerdown": "警员倒地",
+        "call911": "911 报警",
+        "call911ems": "医疗急救电话",
+        "custom": "警报"
+    },
+    "lines": {
+        "male-suspect": "男性嫌疑人",
+        "female-suspect": "女性嫌疑人",
+        "needs-medical-help": "%s 需要医疗救助",
+        "someone": "某人",
+        "unknown-caller": "未知来电者",
+        "explosion": "有人报告发生巨大爆炸"
+    },
+    "weapons": {
+        "handgun": "手枪",
+        "submachine-gun": "冲锋枪",
+        "assault-rifle": "突击步枪",
+        "shotgun": "霰弹枪",
+        "sniper-rifle": "狙击步枪",
+        "machine-gun": "机枪",
+        "heavy-weapon": "重型武器"
+    },
+    "colors": {
+        "unknown": "未知",
+        "black": "黑色",
+        "white": "白色",
+        "silver": "银色",
+        "grey": "灰色",
+        "red": "红色",
+        "orange": "橙色",
+        "yellow": "黄色",
+        "gold": "金色",
+        "green": "绿色",
+        "blue": "蓝色",
+        "purple": "紫色",
+        "pink": "粉色",
+        "brown": "棕色",
+        "beige": "米色"
+    },
+    "common": {
+        "unknown": "未知",
+        "unknown-location": "未知位置",
+        "dispatch": "调度"
+    },
+    "notify": {
+        "title": "调度",
+        "called-medical-help": "你已呼叫医疗救助",
+        "responding": "正在响应 %s %s",
+        "call-usage": "用法：/%s [发生了什么]",
+        "call-cooldown": "请稍候再呼叫",
+        "police-notified": "已通知警方",
+        "ems-notified": "已通知医护人员",
+        "test-unknown-alert": "未知警报。请使用以下之一：%s",
+        "test-finished": "调度测试已完成"
+    },
+    "keybinds": {
+        "call-ems": "倒地时呼叫医护",
+        "respond": "响应最新的调度警报"
+    },
+    "test": {
+        "description": "[测试] %s",
+        "location": "测试位置",
+        "officer": "测试警员",
+        "person-down": "男性，失去意识",
+        "call911-message": "有人闯进我家了！",
+        "call911ems-message": "我朋友晕倒了，没有呼吸"
+    },
+    "ui": {
+        "police": "警方",
+        "ems": "医护",
+        "respond": "响应",
+        "responding": "响应中",
+        "unknown-location": "未知位置",
+        "distance-km": "%s 公里",
+        "distance-m": "%s 米"
+    }
+}

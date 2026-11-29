@@ -1,3 +1,5 @@
+lib.locale()
+
 Config = require 'config.config'
 
 function Debug(message, ...)
