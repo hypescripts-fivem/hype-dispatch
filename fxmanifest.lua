@@ -37,9 +37,3 @@ files {
     'html/style.css',
     'html/script.js',
 }
-
-escrow_ignore {
-    'config/*.lua',
-    'frameworks/**/*.lua',
-    'modules/**/*.lua',
-}
