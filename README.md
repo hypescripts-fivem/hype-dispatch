@@ -161,6 +161,12 @@ Up to 5 lines are shown. Line icons: `user`, `car`, `palette`, `gun`, `fire`, `p
 
 To support another MDT, add an adapter with `create(resource, data)` and an optional `attach(resource, src, callId)` to [`modules/mdt/sv-main.lua`](modules/mdt/sv-main.lua).
 
+## Support
+
+This project is free and will stay that way. If it saved you some time and you'd like to say thanks, you can buy me a coffee. Most of what comes in is passed on to stray animals, children fighting cancer and women affected by violence, so even a small coffee goes a long way.
+
+<a href="https://buymeacoffee.com/vezironidev"><img src=".github/assets/bmc-button.svg" alt="Buy me a coffee" height="48"></a>
+
 ## License
 
 Free and open source, released under the [GNU General Public License v3.0](LICENSE).
